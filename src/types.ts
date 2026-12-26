@@ -2,7 +2,7 @@
 export const TOOL_META: unique symbol = Symbol("mcp-vitest.toolMeta");
 
 /** Wire identity, single-sourced; test/connect-v1.test.ts pins it to package.json. */
-export const CLIENT_INFO = { name: "mcp-vitest", version: "0.6.0" } as const;
+export const CLIENT_INFO = { name: "mcp-vitest", version: "0.6.1" } as const;
 
 export interface ToolCallMeta {
   toolName: string;
@@ -49,8 +49,7 @@ export interface SdkClientLike {
 }
 
 export type CompletionRef =
-  | { type: "ref/prompt"; name: string }
-  | { type: "ref/resource"; uri: string };
+  { type: "ref/prompt"; name: string } | { type: "ref/resource"; uri: string };
 
 export interface CompletionArgument {
   name: string;
@@ -121,10 +120,7 @@ export function isUrlServerSpec(input: unknown): input is UrlServerSpec {
 type ServerLike = Record<string, unknown> | object;
 
 export type McpServerInput =
-  | StdioServerSpec
-  | UrlServerSpec
-  | ServerLike
-  | (() => ServerLike | Promise<ServerLike>);
+  StdioServerSpec | UrlServerSpec | ServerLike | (() => ServerLike | Promise<ServerLike>);
 
 export interface McpTestOptions {
   /** Auto-close via vitest onTestFinished when inside a test. Default true. */

@@ -29,6 +29,7 @@ Closes #<!-- issue number -->
 - [ ] `npm test` - all tests pass (both SDK majors)
 - [ ] `npm run build` - succeeds (tsdown + publint + attw)
 - [ ] `package.json` version bumped (required to merge) - and `CLIENT_INFO` in `src/types.ts` if so
+- [ ] `CHANGELOG.md` has an entry for the new version
 - [ ] Docs updated where applicable (README, inline comments)
 - [ ] Public API changed? Link the matching `mcp-vitest-docs` PR:
 - [ ] `SECURITY.md` supported-versions table still correct

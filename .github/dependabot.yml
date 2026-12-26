@@ -1,0 +1,42 @@
+# A family group takes major updates too. Every other major update comes as its own PR.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      # The v2 client and server pin the same core version. The v1 SDK moves with them.
+      mcp-sdk:
+        patterns: ["@modelcontextprotocol/*"]
+      # The coverage package needs the exact vitest version. vitest 5 does not run on Node 20, which CI still tests.
+      vitest:
+        patterns: ["vitest", "@vitest/*"]
+      npm:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: quarterly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
