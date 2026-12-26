@@ -10,10 +10,17 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: version-check-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   version-bumped:
     name: version bumped
+    # Dependabot cannot raise the version. A skipped job counts as passed.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -45,7 +52,7 @@ jobs:
           # grep implementations, and a wrong answer here either blocks every PR
           # or silently waives the gate. Arithmetic means the same thing anywhere.
           total=$(printf '%s\n' "$changed" | grep -c . || true)
-          infra=$(printf '%s\n' "$changed" | grep -cE '^(\.github/|\.claude/|\.githooks/|scripts/|bench/|\.nvmrc$|(AGENTS|CLAUDE|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY)\.md$)' || true)
+          infra=$(printf '%s\n' "$changed" | grep -cE '^(\.github/|\.claude/|\.githooks/|scripts/|bench/|\.nvmrc$|\.gitmessage$|(AGENTS|CLAUDE|CONTRIBUTING|CODE_OF_CONDUCT|SECURITY)\.md$)' || true)
           echo "total=${total:-0} infra-only=${infra:-0}"
           if [ "${total:-0}" -gt "${infra:-0}" ]; then
             echo "ships=true" >> "$GITHUB_OUTPUT"

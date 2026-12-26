@@ -1,0 +1,22 @@
+# <type>: <summary>
+#
+# - <what changed and why, one bullet for each concern>
+#
+# Types: feat, fix, docs, refactor, test, chore, ci, build, perf
+#
+# Rules:
+# - Subject: 50 characters or fewer, imperative mood, no trailing period.
+# - Leave one empty line between the subject and the body.
+# - Body: wrap at 72 characters. Start each bullet with "- ".
+# - No Co-Authored-By or "Generated with" lines.
+# - The PR title becomes the squash commit message, so it follows the
+#   same rules.
+#
+# Examples:
+# feat: add a matcher for resource templates
+# fix: close the v2 connection after a failed test
+#
+# feat: collect list_changed notifications on SDK v2
+#
+# - Open the subscription only when a test asks for it.
+# - Cover both SDK majors, because the v1 path is different.

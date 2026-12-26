@@ -4,7 +4,7 @@ Thanks for your interest in contributing. mcp-vitest is a Vitest-native testing 
 
 ## Code of Conduct
 
-Please review and adhere to our [Code of Conduct](CODE_OF_CONDUCT.md). We expect all contributors to be respectful, considerate, and inclusive when interacting with the project and its community.
+Please review and adhere to our [Code of Conduct](https://github.com/nixrajput/.github/blob/main/CODE_OF_CONDUCT.md). We expect all contributors to be respectful, considerate, and inclusive when interacting with the project and its community.
 
 ## Getting set up
 
@@ -15,6 +15,7 @@ git clone https://github.com/nixrajput/mcp-vitest.git
 cd mcp-vitest
 npm install
 git config core.hooksPath .githooks   # optional: runs the checks below before each push
+git config commit.template .gitmessage   # optional: shows the commit format
 ```
 
 Both MCP SDK majors are installed as devDependencies, so the test suite exercises v1 (`@modelcontextprotocol/sdk`) and v2 (`@modelcontextprotocol/server` + `@modelcontextprotocol/client`) side by side.
@@ -37,7 +38,7 @@ npm run build      # tsdown + publint + attw
 1. **Fork and branch.** Branch off `main` with a descriptive name (`feat/notification-collector`, `fix/v2-close-leak`).
 2. **Write the test first.** Every feature and bugfix lands with a test. Bugs get a test that reproduces them before the fix.
 3. **Keep the diff surgical.** Every changed line should trace to the change you are making. No drive-by refactors, no speculative abstractions.
-4. **Bump the version.** `package.json` must move in every PR - CI enforces it (`version bumped`). Patch for fixes, minor for features.
+4. **Bump the version.** `package.json` must move in every PR that changes anything users receive - CI enforces it (`version bumped`). Patch for fixes, minor for features. Add an entry for the new version to `CHANGELOG.md`.
 5. **Update the docs.** If behavior a user can see changes, the README changes in the same PR.
 6. **Open the PR.** Fill in the template. The PR title becomes the squash commit message on merge, so write it in Conventional Commit form (`feat: add notification collector`) and keep it under ~50 characters.
 
